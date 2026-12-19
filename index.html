@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-rgb="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyStage — the offline-first stage lyric, ChordPro & setlist engine for live musicians. 100% offline, zero ads, zero subscriptions. One-off lifetime license per device.">
+  <meta name="theme-color" content="#07090E">
+  <meta property="og:title" content="SkyStage — Offline-First Stage Engine for Live Musicians">
+  <meta property="og:description" content="Real-time chord transpose, smart auto-scroll, visual metronome, and setlist control. Built for the stage. 100% offline. One-off lifetime license.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skystage.smartassist.asia/">
+  <title>SkyStage — Offline-First Stage Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300F0FF'/%3E%3Cstop offset='50%25' stop-color='%23FF00AA'/%3E%3Cstop offset='100%25' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='14' width='64' height='64' fill='%2307090E'/%3E%3Cpath d='M18 42 L26 22 L32 34 L38 18 L46 42' stroke='url(%23g)' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%2300F0FF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--magenta" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#top" aria-label="SkyStage home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00F0FF"/>
+                <stop offset="50%" stop-color="#FF00AA"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D111A" stroke="url(#logoGrad)" stroke-width="1.5"/>
+            <path d="M18 42 L26 22 L32 34 L38 18 L46 42" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="47" r="2.4" fill="#00F0FF"/>
+            <path d="M20 48H44" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">Sky<span class="brand__accent">Stage</span></span>
+      </a>
+
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#features">Features</a></li>
+          <li><a class="nav__link" href="#preview">Live Preview</a></li>
+          <li><a class="nav__link" href="#download">Download</a></li>
+          <li><a class="nav__link" href="#license">License</a></li>
+        </ul>
+        <div class="nav__controls">
+          <button class="toggle-pill" id="rgb-toggle" type="button" aria-pressed="true" aria-label="Toggle RGB glow effects" title="Toggle RGB glow effects">
+            <span class="toggle-pill__dot" aria-hidden="true"></span>
+            <span class="toggle-pill__label">RGB Glow</span>
+            <span class="toggle-pill__state" id="rgb-state">On</span>
+          </button>
+          <button class="toggle-pill" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch between Stage Dark and Daylight Light">
+            <span class="toggle-pill__icon" aria-hidden="true" id="theme-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"/></svg>
+            </span>
+            <span class="toggle-pill__label">Theme</span>
+            <span class="toggle-pill__state" id="theme-state">Stage Dark</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero section" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Offline Stage Performance Engine</span>
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__title-top">The Offline-First</span>
+            <span class="hero__title-main">
+              <span class="text-rgb">Stage Lyric, ChordPro</span>
+              <span class="hero__title-amp">&amp; Setlist Engine</span>
+            </span>
+            <span class="hero__title-sub">for Live Musicians.</span>
+          </h1>
+          <p class="hero__lead">
+            SkyStage keeps your lyrics, chords, and setlists locked to your device and ready the moment you hit the stage. No cloud dependency. No distractions. Just performance.
+          </p>
+
+          <div class="badge-row" aria-label="Key product promises">
+            <span class="badge">
+              <svg class="badge__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/><path d="m3 3 18 18" stroke-linecap="round"/></svg>
+              100% Offline-First
+            </span>
+            <span class="badge">
+              <svg class="badge__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Zero Ads
+            </span>
+            <span class="badge">
+              <svg class="badge__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/></svg>
+              Zero Subscriptions
+            </span>
+            <span class="badge badge--accent">
+              <svg class="badge__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.9 8.26 20.7 9.27 16.58 13.5 17.42 19.32 12 16.6 6.58 19.32 7.42 13.5 3.3 9.27 9.1 8.26 12 3Z" stroke-linejoin="round"/></svg>
+              One-Off Lifetime License
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#download">
+              <span class="btn__glow" aria-hidden="true"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2h14v-2" stroke-linecap="round"/></svg>
+              <span>Download Free Trial</span>
+            </a>
+            <a class="btn btn--ghost" href="#preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+              <span>See it in action</span>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-stat">
+              <span class="meta-stat__value">14<span class="meta-stat__unit"> days</span></span>
+              <span class="meta-stat__label">Full-feature trial</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat__value">$9.99<span class="meta-stat__unit"> USD</span></span>
+              <span class="meta-stat__label">One-off per device</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat__value">0<span class="meta-stat__unit"> cloud</span></span>
+              <span class="meta-stat__label">Your files stay yours</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PREVIEW MOCKUP -->
+        <div class="hero__visual" id="preview">
+          <div class="stage-mockup rgb-border" id="stage-mockup">
+            <div class="stage-mockup__chrome">
+              <div class="stage-mockup__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="stage-mockup__title">
+                <span class="stage-mockup__title-dot" id="mock-live-dot"></span>
+                <span>SkyStage — Live Session</span>
+              </div>
+              <div class="stage-mockup__chrome-right">
+                <span class="stage-mockup__pill" id="mock-mode-pill">Stage Dark</span>
+              </div>
+            </div>
+
+            <div class="stage-mockup__toolbar">
+              <div class="mock-song-meta">
+                <p class="mock-song-meta__label">NOW PLAYING</p>
+                <p class="mock-song-meta__title">Midnight Signal</p>
+                <p class="mock-song-meta__sub">Setlist: <span class="text-cyan">Neon Rooftop</span> · 2 / 7</p>
+              </div>
+              <div class="mock-transpose">
+                <span class="mock-transpose__label">Transpose</span>
+                <div class="mock-transpose__controls">
+                  <button class="mock-btn mock-btn--round" id="transpose-down" type="button" aria-label="Transpose down one semitone" title="Transpose -1">−</button>
+                  <span class="mock-transpose__value" id="transpose-value" aria-live="polite">0</span>
+                  <button class="mock-btn mock-btn--round" id="transpose-up" type="button" aria-label="Transpose up one semitone" title="Transpose +1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-mockup__screen" id="mock-screen">
+              <div class="mock-screen__header">
+                <div class="mock-key">
+                  <span class="mock-key__label">KEY</span>
+                  <span class="mock-key__value" id="mock-key">C</span>
+                </div>
+                <div class="mock-capo" id="mock-capo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h10v3a2 2 0 0 1-2 2h-1v5l-2 2-2-2v-5H9a2 2 0 0 1-2-2V7Z" stroke-linejoin="round"/><path d="M7 7V5h10v2" stroke-linecap="round"/></svg>
+                  <span id="mock-capo-text">Capo: none (original)</span>
+                </div>
+                <div class="mock-tempo">
+                  <span class="mock-tempo__bpm">92 <small>BPM</small></span>
+                  <span class="mock-tempo__sig">4/4</span>
+                </div>
+              </div>
+
+              <div class="mock-lyrics" id="mock-lyrics" aria-label="Chord and lyric preview">
+                <div class="mock-line">
+                  <p class="mock-line__chords"><span class="chord" data-orig="C">C</span><span class="chord-spacer"></span><span class="chord" data-orig="G">G</span><span class="chord-spacer chord-spacer--wide"></span><span class="chord" data-orig="Am">Am</span><span class="chord-spacer"></span><span class="chord" data-orig="F">F</span></p>
+                  <p class="mock-line__words">We chase the neon through the midnight rain</p>
+                </div>
+                <div class="mock-line">
+                  <p class="mock-line__chords"><span class="chord" data-orig="C">C</span><span class="chord-spacer"></span><span class="chord" data-orig="G">G</span><span class="chord-spacer chord-spacer--wide"></span><span class="chord" data-orig="F">F</span></p>
+                  <p class="mock-line__words">Your voice a signal I can never feign</p>
+                </div>
+                <div class="mock-line mock-line--chorus">
+                  <p class="mock-line__tag">[CHORUS]</p>
+                  <p class="mock-line__chords"><span class="chord" data-orig="Am">Am</span><span class="chord-spacer"></span><span class="chord" data-orig="F">F</span><span class="chord-spacer chord-spacer--wide"></span><span class="chord" data-orig="C">C</span><span class="chord-spacer"></span><span class="chord" data-orig="G">G</span></p>
+                  <p class="mock-line__words">Hold the line, let the rhythm stay</p>
+                </div>
+                <div class="mock-line">
+                  <p class="mock-line__chords"><span class="chord" data-orig="Am">Am</span><span class="chord-spacer"></span><span class="chord" data-orig="F">F</span><span class="chord-spacer chord-spacer--wide"></span><span class="chord" data-orig="G">G</span></p>
+                  <p class="mock-line__words">SkyStage lights the way</p>
+                </div>
+              </div>
+
+              <div class="mock-scroll" aria-hidden="true">
+                <div class="mock-scroll__track">
+                  <div class="mock-scroll__bar" id="mock-scroll-bar"></div>
+                </div>
+                <span class="mock-scroll__label">Auto-Scroll <span id="mock-scroll-status">Ready</span></span>
+              </div>
+            </div>
+
+            <div class="stage-mockup__footer">
+              <div class="mock-toggles">
+                <button class="mock-toggle" id="mock-metro-toggle" type="button" aria-pressed="false">
+                  <span class="mock-toggle__indicator" aria-hidden="true"></span>
+                  <span>Visual Metronome</span>
+                </button>
+                <button class="mock-toggle" id="mock-theme-toggle" type="button" aria-pressed="false">
+                  <span class="mock-toggle__indicator" aria-hidden="true"></span>
+                  <span>Preview Light</span>
+                </button>
+                <button class="mock-toggle" id="mock-scroll-toggle" type="button" aria-pressed="false">
+                  <span class="mock-toggle__indicator" aria-hidden="true"></span>
+                  <span>Auto-Scroll</span>
+                </button>
+              </div>
+              <p class="mock-note">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+                Interactive demo — try transpose &amp; toggles
+              </p>
+            </div>
+          </div>
+          <p class="hero__visual-caption">A glimpse of the SkyStage performance view. Built to stay readable, fast, and reliable under stage lights.</p>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#features" aria-label="Scroll to features">
+        <span class="scroll-hint__mouse" aria-hidden="true"><span class="scroll-hint__wheel"></span></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-strip__inner">
+        <div class="trust-item">
+          <span class="trust-item__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="trust-item__text"><strong>Lyrics + Chords</strong> in one clean view</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 10-12h-7z" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="trust-item__text"><strong>Instant</strong> on-device performance</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="trust-item__text"><strong>Stage-ready</strong> controls, zero clutter</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a7 7 0 0 0-4 12.74V18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 3Z"/><path d="M9 21h6M10 18v-2m4 2v-2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="trust-item__text"><strong>Made for musicians</strong>, not algorithms</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section section--features" id="features">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <p class="eyebrow eyebrow--center">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>The Stage Toolkit</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title">Everything you need.<br><span class="text-rgb">Nothing that gets in the way.</span></h2>
+          <p class="section-lead">SkyStage is purpose-built for live performance: fast to read, easy to control, and dependable when the internet isn't.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M7 7h10M7 12h6M7 17h4" stroke-linecap="round"/>
+                    <path d="m16 13 2 2 3-4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag">Core</span>
+              </div>
+              <h3 class="feature-card__title">Real-Time Semitone Transpose <span class="feature-card__title-muted">+ Auto-Capo Helper</span></h3>
+              <p class="feature-card__desc">Shift any song up or down instantly with <code>-1 / +1</code> controls. SkyStage recalculates chords on the fly and suggests the right capo position so you can adapt to any vocalist in seconds.</p>
+              <ul class="feature-card__list">
+                <li><span class="list-dot" aria-hidden="true"></span>Live chord recalculation</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Smart capo suggestion</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Original key always visible</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon feature-card__icon--magenta">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/>
+                    <path d="M14 2v5h5M9 13h6M9 17h4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag">Import</span>
+              </div>
+              <h3 class="feature-card__title">Multi-Format Importer <span class="feature-card__title-muted">+ Smart Chord Converter</span></h3>
+              <p class="feature-card__desc">Bring your library in from <code>.txt</code>, <code>.cho</code>, <code>.pdf</code>, and <code>.docx</code>. SkyStage detects chord patterns and converts them into a clean, stage-ready format automatically.</p>
+              <ul class="feature-card__list">
+                <li><span class="list-dot" aria-hidden="true"></span>.txt, .cho, .pdf, .docx support</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Automatic chord detection</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Clean, editable output</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon feature-card__icon--violet">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="4"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag">Stage</span>
+              </div>
+              <h3 class="feature-card__title">Silent RGB Visual Metronome <span class="feature-card__title-muted">&amp; Stage Lock</span></h3>
+              <p class="feature-card__desc">Keep time without a click track using a silent RGB border pulse. Stage Lock combines WakeLock and accidental-tap protection so your screen stays awake and your place stays safe.</p>
+              <ul class="feature-card__list">
+                <li><span class="list-dot" aria-hidden="true"></span>Silent visual tempo pulse</li>
+                <li><span class="list-dot" aria-hidden="true"></span>WakeLock keeps screen on</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Accidental-tap protection</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon feature-card__icon--cyan">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 5v14M12 5l-4 4M12 5l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 19h14" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag">Flow</span>
+              </div>
+              <h3 class="feature-card__title">Smart Auto-Scroll <span class="feature-card__title-muted">&amp; Audience Request Queue</span></h3>
+              <p class="feature-card__desc">Set a song duration and let SkyStage scroll at the perfect pace with a 3-second countdown. Manage on-the-fly audience requests in a dedicated queue without breaking your set.</p>
+              <ul class="feature-card__list">
+                <li><span class="list-dot" aria-hidden="true"></span>Duration-based scroll speed</li>
+                <li><span class="list-dot" aria-hidden="true"></span>3-second start countdown</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Live request queue management</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon feature-card__icon--mixed">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="4" width="8" height="16" rx="2"/>
+                    <rect x="13" y="7" width="8" height="11" rx="2"/>
+                    <path d="M7 17h.01M17 15h.01" stroke-linecap="round" stroke-width="2"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag">Adaptive</span>
+              </div>
+              <h3 class="feature-card__title">Full Auto-Orientation <span class="feature-card__title-muted">+ Bluetooth Pedal Support</span></h3>
+              <p class="feature-card__desc">A thumb-friendly 1-column layout on phones and a 2-column split view on tablets, adapting automatically. Go hands-free with Bluetooth page-turner pedal support for seamless live control.</p>
+              <ul class="feature-card__list">
+                <li><span class="list-dot" aria-hidden="true"></span>Phone 1-col &amp; tablet 2-col split</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Automatic orientation response</li>
+                <li><span class="list-dot" aria-hidden="true"></span>Bluetooth page-turner pedals</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feature 6 / Promise card -->
+          <article class="feature-card feature-card--promise rgb-border">
+            <div class="feature-card__inner">
+              <div class="feature-card__top">
+                <div class="feature-card__icon feature-card__icon--gold">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 2 3.5 6.5V11c0 5.25 3.65 9.15 8.5 10.5 4.85-1.35 8.5-5.25 8.5-10.5V6.5L12 2Z" stroke-linejoin="round"/>
+                    <path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="feature-card__tag feature-card__tag--gold">Promise</span>
+              </div>
+              <h3 class="feature-card__title">Built on Trust. <span class="feature-card__title-muted">Owned by you.</span></h3>
+              <p class="feature-card__desc">SkyStage is designed around a simple promise: your stage tool should work for you, not the other way around. No accounts required to perform. No ads. No recurring fees.</p>
+              <div class="promise-pills">
+                <span class="promise-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  100% Offline
+                </span>
+                <span class="promise-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  No Ads
+                </span>
+                <span class="promise-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  No Subscription
+                </span>
+                <span class="promise-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  One-Off License
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD / TRIAL -->
+    <section class="section section--download" id="download">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__split">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                <span>Download &amp; Free Trial</span>
+              </p>
+              <h2 class="section-title">Take the stage.<br><span class="text-rgb">Try every feature for 14 days.</span></h2>
+              <p class="section-lead">Download SkyStage, install on your device, and explore the full performance toolkit. When you're ready, unlock it forever with a one-off lifetime license tied to your Hardware ID.</p>
+            </div>
+            <div class="heading-note">
+              <div class="heading-note__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="heading-note__title">14-day full-feature trial</p>
+                <p class="heading-note__text">No account. No credit card required to try.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <!-- Android Card -->
+          <article class="download-card rgb-border">
+            <div class="download-card__inner">
+              <div class="download-card__head">
+                <div class="download-card__platform">
+                  <div class="platform-icon platform-icon--android" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.63.63 0 1 0-1.09-.63l-1.86 3.23A9.94 9.94 0 0 0 12 8a9.94 9.94 0 0 0-4.49.9L5.65 5.67a.63.63 0 1 0-1.09.63L6.4 9.48A7.98 7.98 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5a7.98 7.98 0 0 0-2.4-6.02zM9 14.25a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zM7 18h10v1.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5V18z"/></svg>
+                  </div>
+                  <div>
+                    <p class="download-card__os">Android</p>
+                    <p class="download-card__sub">Phone &amp; Tablet · APK</p>
+                  </div>
+                </div>
+                <span class="status-badge status-badge--ready"><span class="status-badge__dot" aria-hidden="true"></span>Trial ready</span>
+              </div>
+
+              <p class="download-card__desc">Optimized for on-stage readability with thumb-zone controls on phones and a 2-column split view on tablets. Works fully offline after install.</p>
+
+              <div class="download-meta">
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Package</span>
+                  <span class="download-meta__value"><code>skystage-release.apk</code></span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Version</span>
+                  <span class="download-meta__value">v1.0.0 (Build 2026.1)</span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Checksum</span>
+                  <span class="download-meta__value download-meta__value--checksum">
+                    <span class="checksum-badge" title="SHA-256 checksum (verify after download)">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3.5 6.5V11c0 5.25 3.65 9.15 8.5 10.5 4.85-1.35 8.5-5.25 8.5-10.5V6.5L12 2Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      SHA-256
+                    </span>
+                    <code id="apk-checksum" class="checksum-text">a3f9c2...8d4e1b</code>
+                    <button class="copy-btn" id="copy-checksum" type="button" aria-label="Copy full checksum placeholder" data-copy="SHA256: a3f9c2d7e1b4f6a8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a1b2c3d4e5f8d4e1b">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button>
+                  </span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Compatibility</span>
+                  <span class="download-meta__value">Android 8.0+</span>
+                </div>
+              </div>
+
+              <div class="download-actions">
+                <a class="btn btn--primary btn--full" id="android-download" href="downloads/skystage-release.apk" download="skystage-release.apk" data-track="download-android">
+                  <span class="btn__glow" aria-hidden="true"></span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2h14v-2" stroke-linecap="round"/></svg>
+                  <span>Download APK</span>
+                </a>
+                <a class="btn btn--store btn--full" href="#" id="play-store-btn" aria-label="Get it on Google Play (coming soon)" data-coming-soon="true">
+                  <span class="play-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3.5 2.69c-.2.22-.32.56-.32.98v16.66c0 .42.12.76.33.98l.05.05L12.9 12 3.55 2.64l-.05.05Z" fill="#5BC8F3"/>
+                      <path d="m16.02 8.88-3.12-3.12L3.55 2.64 12.9 12l3.12-3.12Z" fill="#8BE28B"/>
+                      <path d="M3.55 21.36 12.9 12l3.12 3.12-10.2 5.8c-.8.45-1.56.44-2.07.04l-.2-.6Z" fill="#F6D66A"/>
+                      <path d="m16.02 15.12 3.66-2.08c1.04-.6 1.04-1.56 0-2.16l-3.66-2.08L12.9 12l3.12 3.12Z" fill="#F48C8C"/>
+                    </svg>
+                  </span>
+                  <span class="btn--store__text">
+                    <small>Coming soon on</small>
+                    <strong>Google Play</strong>
+                  </span>
+                </a>
+              </div>
+              <p class="download-card__note">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01" stroke-linecap="round"/></svg>
+                Direct APK install may require “Allow from this source” on Android. Verify checksum before installing.
+              </p>
+            </div>
+          </article>
+
+          <!-- Desktop / Linux Card -->
+          <article class="download-card rgb-border">
+            <div class="download-card__inner">
+              <div class="download-card__head">
+                <div class="download-card__platform">
+                  <div class="platform-icon platform-icon--desktop" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8 20h8M12 16.5V20" stroke-linecap="round"/></svg>
+                  </div>
+                  <div>
+                    <p class="download-card__os">Linux / Desktop</p>
+                    <p class="download-card__sub">Practice &amp; setlist prep</p>
+                  </div>
+                </div>
+                <span class="status-badge status-badge--ready"><span class="status-badge__dot" aria-hidden="true"></span>Trial ready</span>
+              </div>
+
+              <p class="download-card__desc">Manage your song library, build setlists, and rehearse with the same offline engine on a bigger screen. Perfect for prep before show day.</p>
+
+              <div class="download-meta">
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Package</span>
+                  <span class="download-meta__value"><code>skystage-linux-x64.AppImage</code></span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Version</span>
+                  <span class="download-meta__value">v1.0.0 (Build 2026.1)</span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Format</span>
+                  <span class="download-meta__value">AppImage (portable)</span>
+                </div>
+                <div class="download-meta__row">
+                  <span class="download-meta__label">Compatibility</span>
+                  <span class="download-meta__value">Linux x64 (glibc 2.31+)</span>
+                </div>
+              </div>
+
+              <div class="download-actions">
+                <a class="btn btn--primary btn--full" id="desktop-download" href="downloads/skystage-linux-x64.AppImage" download="skystage-linux-x64.AppImage" data-track="download-desktop">
+                  <span class="btn__glow" aria-hidden="true"></span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2h14v-2" stroke-linecap="round"/></svg>
+                  <span>Download for Linux</span>
+                </a>
+                <button class="btn btn--ghost btn--full" type="button" id="desktop-notes-btn" data-modal-open="release-notes-modal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5M9 13h6M9 17h6" stroke-linecap="round"/></svg>
+                  <span>Release Notes &amp; Install Tips</span>
+                </button>
+              </div>
+              <p class="download-card__note">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01" stroke-linecap="round"/></svg>
+                After download: <code>chmod +x skystage-linux-x64.AppImage</code> then run. The 14-day trial starts on first launch.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="download-footnote">
+          <span class="download-footnote__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3.5 6.5V11c0 5.25 3.65 9.15 8.5 10.5 4.85-1.35 8.5-5.25 8.5-10.5V6.5L12 2Z"/></svg>
+          </span>
+          <span><strong>Offline by design.</strong> SkyStage runs locally on your device. Your songs and setlists are not uploaded to a cloud by the app. Download links above are placeholders ready for production release files.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- LICENSE / ACTIVATION -->
+    <section class="section section--license" id="license">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <p class="eyebrow eyebrow--center">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>One-Off Lifetime License</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title">Own it forever.<br><span class="text-rgb">One device. One payment.</span></h2>
+          <p class="section-lead">No subscriptions, no renewals, no surprise fees. Activate SkyStage with a one-off USD payment per Hardware ID and keep your stage tool for life.</p>
+        </div>
+
+        <div class="license-layout">
+          <!-- Checkout simulator card -->
+          <article class="license-card rgb-border">
+            <div class="license-card__inner">
+              <div class="license-card__head">
+                <div>
+                  <p class="license-card__eyebrow">Lifetime Activation</p>
+                  <h3 class="license-card__title">SkyStage Lifetime License</h3>
+                  <p class="license-card__subtitle">Per device (Hardware ID)</p>
+                </div>
+                <div class="license-price">
+                  <span class="license-price__currency">USD</span>
+                  <span class="license-price__amount">$9.99</span>
+                  <span class="license-price__term">one-off</span>
+                </div>
+              </div>
+
+              <div class="license-includes">
+                <p class="license-includes__label">Included with your license</p>
+                <ul class="license-includes__list">
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Lifetime access on the activated device</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>All core stage features unlocked</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Offline license key (no always-online check)</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>No ads. No subscription. Ever.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="hwid-block">
+                <label class="field-label" for="hwid-input">
+                  <span>Your Device Hardware ID (HWID)</span>
+                  <span class="field-label__hint">Found in SkyStage &rarr; About</span>
+                </label>
+                <div class="hwid-input-wrap" id="hwid-input-wrap">
+                  <span class="hwid-input-wrap__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"/></svg>
+                  </span>
+                  <input class="hwid-input" id="hwid-input" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="SKY-XXXX-XXXX-XXXX" maxlength="18" aria-describedby="hwid-help hwid-feedback">
+                  <button class="hwid-paste-btn" id="hwid-paste-btn" type="button" title="Paste from clipboard" aria-label="Paste Hardware ID from clipboard">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <span class="hwid-status" id="hwid-status" aria-hidden="true"></span>
+                </div>
+                <div class="hwid-meta">
+                  <p class="hwid-help" id="hwid-help">Format: <code>SKY-XXXX-XXXX-XXXX</code> (letters &amp; numbers). This ties your license to one device.</p>
+                  <button class="link-btn" id="hwid-sample-btn" type="button">Use sample ID</button>
+                </div>
+                <p class="hwid-feedback" id="hwid-feedback" role="status" aria-live="polite"></p>
+              </div>
+
+              <div class="checkout-divider">
+                <span>Secure payment (coming live)</span>
+              </div>
+
+              <div class="payment-methods" aria-label="Supported payment methods">
+                <span class="pay-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20" /></svg>
+                  Credit / Debit Card
+                </span>
+                <span class="pay-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg>
+                  Apple Pay
+                </span>
+                <span class="pay-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 9 2 6 1.5-3.5L13.5 15l2-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Google Pay
+                </span>
+                <span class="pay-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M17 17h4v4M21 14v1M14 21h1" stroke-linecap="round"/></svg>
+                  Global QR / Checkout
+                </span>
+              </div>
+
+              <div class="checkout-actions">
+                <!--
+                  PRODUCTION INTEGRATION HOOK:
+                  Replace data-checkout-url with your live Paddle/Stripe Payment Link.
+                  The JS will redirect to this URL and append hwid as a query param when valid.
+                  Example (Paddle): https://pay.paddle.com/...
+                  Example (Stripe): https://buy.stripe.com/...
+                -->
+                <button
+                  class="btn btn--primary btn--full btn--lg"
+                  id="checkout-btn"
+                  type="button"
+                  data-checkout-provider="paddle-or-stripe"
+                  data-checkout-url=""
+                  data-product="skystage-lifetime-v1"
+                  data-amount="9.99"
+                  data-currency="USD">
+                  <span class="btn__glow" aria-hidden="true"></span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"/></svg>
+                  <span>Activate Lifetime License — $9.99 USD</span>
+                </button>
+                <p class="checkout-safe-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3.5 6.5V11c0 5.25 3.65 9.15 8.5 10.5 4.85-1.35 8.5-5.25 8.5-10.5V6.5L12 2Z"/></svg>
+                  <span>Secure checkout via Paddle / Stripe when live. This demo validates your HWID and shows the activation flow.</span>
+                </p>
+              </div>
+
+              <div class="checkout-sim" id="checkout-sim" aria-hidden="true">
+                <div class="checkout-sim__panel">
+                  <div class="checkout-sim__header">
+                    <div class="checkout-sim__header-left">
+                      <span class="checkout-sim__lock" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                      </span>
+                      <div>
+                        <p class="checkout-sim__title">Checkout (Demo Preview)</p>
+                        <p class="checkout-sim__sub">Paddle / Stripe payment link placeholder</p>
+                      </div>
+                    </div>
+                    <button class="checkout-sim__close" id="checkout-sim-close" type="button" aria-label="Close checkout demo">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                  <div class="checkout-sim__body">
+                    <div class="sim-row">
+                      <span class="sim-row__label">Product</span>
+                      <span class="sim-row__value">SkyStage Lifetime License (1 Device)</span>
+                    </div>
+                    <div class="sim-row">
+                      <span class="sim-row__label">Hardware ID</span>
+                      <span class="sim-row__value sim-row__value--mono" id="sim-hwid">—</span>
+                    </div>
+                    <div class="sim-row">
+                      <span class="sim-row__label">Amount</span>
+                      <span class="sim-row__value sim-row__value--price">$9.99 USD <small>(one-off)</small></span>
+                    </div>
+                    <div class="sim-divider"></div>
+                    <p class="sim-message">
+                      <span class="sim-message__icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01" stroke-linecap="round"/></svg>
+                      </span>
+                      <span><strong>Ready for live integration.</strong> In production, this button will redirect to your Paddle or Stripe Payment Link with the HWID attached. After payment, the buyer receives an offline license key to paste into SkyStage.</span>
+                    </p>
+                    <div class="sim-codebox">
+                      <div class="sim-codebox__head">
+                        <span>Example license key delivery (sample)</span>
+                        <span class="sim-codebox__tag">OFFLINE KEY</span>
+                      </div>
+                      <pre class="sim-codebox__code" id="sim-license-key">STAGE-XXXXXX-XXXXXX-XXXXXX-XXXXXX</pre>
+                    </div>
+                  </div>
+                  <div class="checkout-sim__footer">
+                    <button class="btn btn--ghost" type="button" id="checkout-sim-close-2">Close</button>
+                    <button class="btn btn--primary" type="button" id="sim-copy-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>Copy Sample Key</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- How it works -->
+          <div class="license-steps">
+            <div class="license-steps__intro">
+              <p class="license-steps__eyebrow">How activation works</p>
+              <h3 class="license-steps__title">From download to stage-ready in 3 steps.</h3>
+              <p class="license-steps__text">The license is bound to your device's Hardware ID, so your activation stays simple, offline, and yours.</p>
+            </div>
+
+            <div class="step-card rgb-border">
+              <div class="step-card__inner">
+                <div class="step-card__num">01</div>
+                <div class="step-card__body">
+                  <h4 class="step-card__title">Download &amp; Install</h4>
+                  <p class="step-card__desc">Grab the Android APK or Linux build and install SkyStage on your performance device. Start your 14-day full-feature trial instantly.</p>
+                </div>
+                <div class="step-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2h14v-2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card rgb-border">
+              <div class="step-card__inner">
+                <div class="step-card__num">02</div>
+                <div class="step-card__body">
+                  <h4 class="step-card__title">Copy Your Hardware ID</h4>
+                  <p class="step-card__desc">Open SkyStage and go to <strong>About &rarr; Device Hardware ID</strong>. Copy your unique <code>SKY-XXXX-XXXX-XXXX</code> code.</p>
+                </div>
+                <div class="step-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card rgb-border">
+              <div class="step-card__inner">
+                <div class="step-card__num">03</div>
+                <div class="step-card__body">
+                  <h4 class="step-card__title">Pay Once &amp; Paste License Key</h4>
+                  <p class="step-card__desc">Complete the one-off USD $9.99 checkout. You'll receive an offline license key — paste it into SkyStage to unlock lifetime access on that device.</p>
+                </div>
+                <div class="step-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3.5 6.5V11c0 5.25 3.65 9.15 8.5 10.5 4.85-1.35 8.5-5.25 8.5-10.5V6.5L12 2Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="license-note-card">
+              <div class="license-note-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="license-note-card__title">A note on the per-device license</p>
+                <p class="license-note-card__text">Each license is issued for one Hardware ID (one device). Need SkyStage on another device? Simply grab another lifetime license for that device — still just $9.99 USD, no subscription ever.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / FINAL CTA -->
+    <section class="section section--faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-cta">
+          <p class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Ready when you are</span>
+          </p>
+          <h2 class="section-title">Your stage. Your songs.<br><span class="text-rgb">Your control.</span></h2>
+          <p class="section-lead">SkyStage was built for musicians who need a reliable, beautiful, offline performance tool — without subscriptions, ads, or noise.</p>
+          <div class="faq-cta__actions">
+            <a class="btn btn--primary" href="#download">
+              <span class="btn__glow" aria-hidden="true"></span>
+              <span>Get SkyStage</span>
+            </a>
+            <a class="btn btn--ghost" href="#license">
+              <span>See Licensing</span>
+            </a>
+          </div>
+          <div class="faq-cta__signature">
+            <div class="faq-cta__sig-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="sigGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#FF00AA"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D111A" stroke="url(#sigGrad)" stroke-width="1.5"/>
+                <path d="M18 42 L26 22 L32 34 L38 18 L46 42" stroke="url(#sigGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="47" r="2.4" fill="#00F0FF"/>
+              </svg>
+            </div>
+            <div>
+              <p class="faq-cta__sig-name">SkyStage</p>
+              <p class="faq-cta__sig-org">Built for live performance</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Does SkyStage really work 100% offline?</span>
+              <span class="faq-item__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Yes. SkyStage is built offline-first. Your lyrics, chords, and setlists live on your device. Core performance features — transpose, auto-scroll, visual metronome, stage lock, and setlist navigation — work without an internet connection.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>What happens after the 14-day trial?</span>
+              <span class="faq-item__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>You get 14 days to try the full SkyStage experience. After the trial, you can unlock lifetime access on that device with a one-off USD $9.99 license using your Hardware ID. No subscription required.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>How does the Hardware ID license work?</span>
+              <span class="faq-item__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Each device shows a unique Hardware ID (format <code>SKY-XXXX-XXXX-XXXX</code>) in the app's About screen. You provide that ID at checkout and receive an offline license key that activates SkyStage on that specific device.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Is there a subscription or hidden fee?</span>
+              <span class="faq-item__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>No. SkyStage is a one-off lifetime license per device. No ads, no recurring payments, no subscription tiers.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Which file formats can I import?</span>
+              <span class="faq-item__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>SkyStage supports <code>.txt</code>, <code>.cho</code> (ChordPro), <code>.pdf</code>, and <code>.docx</code> imports, with a Smart Chord Converter that detects and formats chord/lyric content for the stage.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__brand-top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="logoGradFooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#FF00AA"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D111A" stroke="url(#logoGradFooter)" stroke-width="1.5"/>
+              <path d="M18 42 L26 22 L32 34 L38 18 L46 42" stroke="url(#logoGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="47" r="2.4" fill="#00F0FF"/>
+            </svg>
+          </span>
+          <div>
+            <p class="footer__name">Sky<span class="brand__accent">Stage</span></p>
+            <p class="footer__tagline">Offline-first stage performance engine.</p>
+          </div>
+        </div>
+        <p class="footer__desc">Built for live musicians who need clarity, control, and confidence on stage.</p>
+        <div class="footer__badges">
+          <span class="footer-pill">100% Offline</span>
+          <span class="footer-pill">Zero Ads</span>
+          <span class="footer-pill">One-Off License</span>
+        </div>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <p class="footer__col-title">Product</p>
+          <ul class="footer__links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#preview">Live Preview</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#license">Lifetime License</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Ecosystem</p>
+          <ul class="footer__links">
+            <li><a href="https://smartassist.asia" target="_blank" rel="noopener noreferrer">smartassist.asia <svg class="ext-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="https://skybasco.smartassist.asia" target="_blank" rel="noopener noreferrer">skybasco.smartassist.asia <svg class="ext-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Legal</p>
+          <ul class="footer__links">
+            <li><button class="footer__link-btn" type="button" data-modal-open="privacy-modal">Privacy Policy</button></li>
+            <li><button class="footer__link-btn" type="button" data-modal-open="terms-modal">Terms of License</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p class="footer__copy">&copy; 2026 SkyStage. All rights reserved.</p>
+      <p class="footer__domain">skystage.smartassist.asia</p>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-modal-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow">Legal</p>
+          <h2 class="modal__title" id="privacy-modal-title">Privacy Policy</h2>
+        </div>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close privacy policy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__body prose">
+        <p class="prose__meta"><strong>Effective date:</strong> 2026 &nbsp;|&nbsp; <strong>Product:</strong> SkyStage</p>
+        <h3>1. Offline-first by design</h3>
+        <p>SkyStage is designed to function primarily offline. Your song files, lyrics, chords, setlists, and performance settings are stored locally on your device. SkyStage does not require a cloud account to use its core stage features.</p>
+        <h3>2. Information processed by this website</h3>
+        <p>This website is a static product page. It does not require you to create an account. If you contact the SkyStage team through external channels linked from this site, your message and contact details will be handled by the relevant platform you choose to use.</p>
+        <h3>3. License activation</h3>
+        <p>When live checkout is enabled, payment processing is handled by a third-party payment provider (such as Paddle or Stripe). Your Hardware ID may be used to generate and validate a device-bound offline license key. Payment details are processed by the payment provider according to their own policies.</p>
+        <h3>4. Local device data</h3>
+        <p>Content you import or create in SkyStage (including <code>.txt</code>, <code>.cho</code>, <code>.pdf</code>, and <code>.docx</code> files, plus setlists and preferences) remains on your device unless you choose to export or share it.</p>
+        <h3>5. Third-party services</h3>
+        <p>This site may link to external websites operated by third parties. Those services have their own privacy practices. We recommend reviewing their policies when you visit them.</p>
+        <h3>6. Changes to this policy</h3>
+        <p>This policy may be updated as SkyStage evolves. The effective date on this page will reflect the latest version.</p>
+        <p class="prose__note">This policy is provided for general product transparency and does not constitute legal advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="terms-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="terms-modal-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow">Legal</p>
+          <h2 class="modal__title" id="terms-modal-title">Terms of License</h2>
+        </div>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close terms of license">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__body prose">
+        <p class="prose__meta"><strong>Effective date:</strong> 2026 &nbsp;|&nbsp; <strong>Product:</strong> SkyStage</p>
+        <h3>1. License grant</h3>
+        <p>Upon valid purchase, you are granted a personal, non-exclusive, non-transferable license to use SkyStage on the specific device associated with the activated Hardware ID, subject to these terms.</p>
+        <h3>2. One-off lifetime license (per device)</h3>
+        <p>The SkyStage lifetime license is a one-time payment (USD $9.99 unless otherwise stated) for one device Hardware ID. "Lifetime" refers to the supported lifetime of the product version line you purchased, not the lifetime of any particular device.</p>
+        <h3>3. Trial</h3>
+        <p>SkyStage may be offered with a 14-day full-feature trial. After the trial period, a valid license key is required to continue using licensed functionality on that device.</p>
+        <h3>4. Permitted use</h3>
+        <p>You may use SkyStage for personal and live-performance purposes. You are responsible for ensuring you have the rights to any content (lyrics, chord sheets, documents) you import or display.</p>
+        <h3>5. Restrictions</h3>
+        <p>You may not resell, redistribute, sublicense, reverse engineer (except where prohibited by law), or circumvent license validation mechanisms. You may not share a device-bound license key for use on devices other than the licensed device.</p>
+        <h3>6. Ownership</h3>
+        <p>SkyStage, including its design, branding, and software, is protected by applicable intellectual property laws. This license does not transfer ownership.</p>
+        <h3>7. Updates and availability</h3>
+        <p>Features, pricing, and availability may change over time. Updates or fixes may be provided at the publisher's discretion unless otherwise stated.</p>
+        <h3>8. Disclaimer</h3>
+        <p>SkyStage is provided "as is" to the extent permitted by law. While built for reliability, live performance environments vary; you are responsible for maintaining appropriate backups of your files and setlists.</p>
+        <h3>9. Limitation of liability</h3>
+        <p>To the maximum extent permitted by law, the publisher shall not be liable for indirect, incidental, special, or consequential damages arising from use of the software or this website.</p>
+        <p class="prose__note">These terms are a general product license summary for this website and should be reviewed with qualified legal counsel before production commercial use.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="release-notes-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="release-notes-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--narrow" role="document">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow">SkyStage v1.0.0</p>
+          <h2 class="modal__title" id="release-notes-title">Release Notes &amp; Install Tips</h2>
+        </div>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close release notes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__body prose">
+        <h3>What's included (v1.0.0)</h3>
+        <ul>
+          <li>Real-time semitone transpose with auto-capo helper</li>
+          <li>Import support for <code>.txt</code>, <code>.cho</code>, <code>.pdf</code>, <code>.docx</code></li>
+          <li>Silent RGB visual metronome and Stage Lock (WakeLock + accidental-tap protection)</li>
+          <li>Smart auto-scroll with duration-based speed and 3-second countdown</li>
+          <li>Audience request queue and setlist management</li>
+          <li>Auto-orientation layout (phone 1-column / tablet 2-column split)</li>
+          <li>Bluetooth page-turner pedal support</li>
+          <li>14-day full-feature trial and offline HWID license activation</li>
+        </ul>
+        <h3>Linux install tip</h3>
+        <p>After downloading the AppImage, make it executable and run:</p>
+        <pre><code>chmod +x skystage-linux-x64.AppImage
+./skystage-linux-x64.AppImage</code></pre>
+        <h3>Android install tip</h3>
+        <p>Download the APK, allow installation from your browser/file manager if prompted, then launch SkyStage. You can find your Hardware ID in <strong>About</strong> after first launch.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
